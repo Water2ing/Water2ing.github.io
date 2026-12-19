@@ -9,9 +9,16 @@ function applyTheme(theme) {
 }
 
 const systemTheme = matchMedia('(prefers-color-scheme: light)');
-applyTheme(systemTheme.matches ? 'day' : 'night');
+
+function followSystemTheme() {
+  applyTheme(systemTheme.matches ? 'day' : 'night');
+}
+
+followSystemTheme();
+systemTheme.addEventListener('change', followSystemTheme);
 themeButton.hidden = false;
 themeButton.addEventListener('click', () => {
+  systemTheme.removeEventListener('change', followSystemTheme);
   applyTheme(root.dataset.theme === 'night' ? 'day' : 'night');
 });
 
