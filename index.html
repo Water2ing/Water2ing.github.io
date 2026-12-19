@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mai Đức Thuận · Research &amp; projects</title>
+  <meta name="description" content="Research and code by Mai Đức Thuận, an undergraduate at HCMUT working on validation of LLM-based code translation.">
+  <meta property="og:image" content="https://water2ing.github.io/assets/moon-night.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header id="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><span class="planet" aria-hidden="true"></span>Water2ing</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a class="github" href="https://github.com/Water2ing">GitHub ↗</a>
+      <button id="theme" hidden aria-label="Switch to light mode"><span aria-hidden="true">☼</span></button>
+    </nav>
+    <div class="intro wrap">
+      <p class="label">Undergraduate · HCMUT</p>
+      <h1>Mai Đức Thuận</h1>
+      <p>I study how to catch subtle errors in code translated by language models.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="research" aria-labelledby="featured">
+      <div class="study">
+        <p class="label">Research &nbsp; / &nbsp; CSoNet 2026</p>
+        <h2 id="featured">SageTransVal</h2>
+        <p>How do you test a translation when the original program has thousands of possible inputs?</p>
+        <p>We use the source code to pick inputs that exercise branches, boundary conditions and exceptions. We run both programs on those inputs and record where their behavior differs.</p>
+        <div class="links">
+          <a class="paper" href="https://lexuanbach.github.io/publication/CSoNet2026b.pdf">Read paper ↗</a>
+          <a href="https://github.com/Water2ing/SageTransVal">Source code ↗</a>
+        </div>
+      </div>
+      <figure id="example">
+        <figcaption>Integer division <span>Python → Java</span></figcaption>
+        <fieldset disabled>
+          <legend>Choose an integer for x</legend>
+          <div class="inputs">
+            <label><input type="radio" name="x" value="-3" checked>−3</label>
+            <label><input type="radio" name="x" value="-2">−2</label>
+            <label><input type="radio" name="x" value="-1">−1</label>
+            <label><input type="radio" name="x" value="0">0</label>
+            <label><input type="radio" name="x" value="3">3</label>
+          </div>
+        </fieldset>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="row">Python <code>x // 2</code><output id="python">−2</output></div>
+          <div class="row">Java <code>x / 2</code><output id="java">−1</output></div>
+          <p class="result"><strong id="verdict">Mismatch.</strong> <span id="reason">Python rounds down. Java truncates toward zero.</span></p>
+        </div>
+      </figure>
+    </section>
+    <section id="projects" aria-labelledby="other">
+      <h2 id="other">Other projects</h2>
+      <a class="project" href="https://github.com/Water2ing/conflictRAG-repo">
+        <h3>ConflictRAG</h3>
+        <p>Deciding when a language model should flag conflicting evidence or abstain from answering.</p>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a class="project" href="https://github.com/Water2ing/ECCV-EVA">
+        <h3>ECCV-EVA</h3>
+        <p>Fine-tuning EVA02-CLIP on image–caption pairs by updating the final blocks of both encoders.</p>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/Water2ing">@Water2ing ↗</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
